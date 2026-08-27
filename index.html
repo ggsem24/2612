@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔍 청소년 근로 권익 수사관 : 숨은 법 위반 찾기</title>
+
+<!-- ▼▼ 필수 CDN 2종 ▼▼ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<!-- ▲▲ 필수 CDN 2종 ▲▲ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --desk:#232E3B;        /* 수사실 책상 */
+  --desk-2:#1A232D;
+  --kraft:#D8B778;       /* 사건 파일 서류철 */
+  --kraft-dk:#A9874E;
+  --paper:#FBF8F1;       /* 계약서 종이 */
+  --ink:#18222E;         /* 문서 잉크 */
+  --ink-soft:#5A6675;
+  --stamp:#C8281E;       /* 인주 빨강 */
+  --marker:#FFE45C;      /* 형광펜 */
+  --ok:#1F7A5A;
+  --line:#C9BFAE;
+  --shadow:0 18px 40px rgba(0,0,0,.35);
+  --magnifier:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='14' cy='14' r='9' fill='rgba(255,228,92,.45)' stroke='%23C8281E' stroke-width='2.6'/%3E%3Cline x1='20.5' y1='20.5' x2='31' y2='31' stroke='%23C8281E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, pointer;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--desk);
+  background-image:
+    radial-gradient(1100px 600px at 50% -10%, #33404F 0%, rgba(51,64,79,0) 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, rgba(0,0,0,0) 2px 6px);
+  color:#E9EEF4;
+  min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--marker);outline-offset:3px}
+
+/* ───────── 상단 사건 헤더 ───────── */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(26,35,45,.94);
+  border-bottom:2px solid #3D4B5C;
+  backdrop-filter:blur(6px);
+}
+.topbar-in{
+  max-width:1180px;margin:0 auto;padding:10px 18px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.badge-file{
+  font-family:'Black Han Sans',sans-serif;font-size:19px;letter-spacing:.5px;
+  color:var(--kraft);
+}
+.case-no{
+  font-size:11.5px;letter-spacing:2.5px;color:#8DA0B5;
+  border:1px solid #45566A;border-radius:3px;padding:3px 8px;
+}
+.top-progress{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pbar{width:160px;height:9px;background:#3A4859;border-radius:99px;overflow:hidden}
+.pbar>i{display:block;height:100%;width:0%;background:var(--marker);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.pcount{font-weight:900;font-size:13px;color:var(--marker)}
+
+/* ───────── 레이아웃 ───────── */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 70px;display:grid;grid-template-columns:290px 1fr;gap:24px;align-items:start}
+@media(max-width:900px){
+  .wrap{grid-template-columns:minmax(112px,32%) 1fr;gap:8px;padding:10px 8px 50px}
+}
+
+/* ───────── 수사 수첩(체크리스트) ───────── */
+.notebook{
+  position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;
+  background:#2C3846;border:1px solid #46566A;border-radius:12px;padding:16px 15px 14px;
+  box-shadow:var(--shadow);
+}
+@media(max-width:900px){
+  .notebook{position:sticky;top:56px;max-height:calc(100vh - 68px);padding:10px 8px 9px;border-radius:9px}
+  .nb-title{font-size:12.5px;letter-spacing:0}
+  .nb-sub{font-size:10.5px;margin-bottom:8px}
+  .law-card{font-size:10.5px;line-height:1.5;padding:7px 8px;margin-bottom:5px}
+  .law-card b{font-size:10.5px;letter-spacing:0}
+  .wageline{font-size:10px;padding:4px 6px}
+  .wageline b{font-size:10.5px}
+  .nb-log{font-size:10.5px}
+  .nb-tip{font-size:10.5px;padding:8px 9px;line-height:1.5}
+}
+.nb-title{font-family:'Black Han Sans',sans-serif;font-size:17px;color:#fff;letter-spacing:.5px;margin:0 0 3px}
+.nb-sub{font-size:12px;color:#93A5B8;margin:0 0 13px;line-height:1.5}
+.lawlist{max-height:min(48vh,420px);overflow:auto;padding-right:4px;margin-bottom:12px}
+.lawlist::-webkit-scrollbar{width:7px}
+.lawlist::-webkit-scrollbar-thumb{background:#4A5A6E;border-radius:9px}
+.law-card{
+  background:#222D39;border:1px solid #3C4A5B;border-left:3px solid var(--kraft);
+  border-radius:8px;padding:9px 11px;margin-bottom:7px;
+  font-size:12.5px;line-height:1.65;color:#C6D2DF;
+}
+.law-card b{display:block;color:var(--marker);font-size:12px;letter-spacing:1px;margin-bottom:2px}
+.law-card.ref{border-left-color:var(--stamp)}
+.wageline{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-top:6px;padding:6px 9px;border-radius:6px;background:#2E3A48;font-size:12px}
+.wageline span{color:#A9BACC;letter-spacing:.3px}
+.wageline b{display:inline;color:var(--marker);font-family:'Noto Sans KR',sans-serif;font-size:13px;margin:0;letter-spacing:0}
+.law-card.ref b{color:#FFB4AD}
+@media(max-width:900px){.lawlist{max-height:34vh}}
+.nb-log{margin:2px 0 8px;font-size:12px;color:#93A5B8;letter-spacing:.3px}
+.nb-log b{color:var(--marker)}
+.nb-tip{
+  margin-top:12px;padding:10px 11px;border-radius:9px;
+  background:#3A2F1C;border:1px dashed var(--kraft-dk);
+  font-size:12px;line-height:1.6;color:#EBD7AC;
+}
+
+/* ───────── 계약서(증거물) ───────── */
+.evidence{position:relative}
+.evidence-tag{
+  position:absolute;top:-11px;left:16px;z-index:3;
+  background:var(--stamp);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:2px;
+  padding:5px 12px;border-radius:2px;box-shadow:0 4px 10px rgba(0,0,0,.3);
+  transform:rotate(-1.2deg);
+}
+.doc{
+  background:var(--paper);color:var(--ink);
+  border-radius:3px;box-shadow:var(--shadow);
+  padding:34px 30px 30px;
+  font-family:'Gowun Batang',serif;
+  line-height:1.85;font-size:15px;
+}
+@media(max-width:900px){
+  .doc{padding:16px 10px 14px;font-size:12px;line-height:1.75}
+  .doc h3{font-size:12px;margin:8px 0 2px}
+  .doc .sub{margin-left:8px}
+  .doc .note{font-size:10px;margin-left:8px}
+  .doc-head{padding-bottom:8px;margin-bottom:12px}
+  .doc-eyebrow{font-size:10px}
+  .evidence-tag{font-size:9.5px;padding:4px 8px;left:10px}
+  .topbar-in{padding:7px 10px;gap:8px}
+  .badge-file{font-size:13px}
+  .case-no{font-size:9.5px;letter-spacing:1px;padding:2px 5px}
+  .pbar{width:74px;height:7px}
+  .pcount{font-size:11px}
+  .handwrite{font-size:20px}
+  .target{font-size:12.5px}
+}
+.doc-head{border-bottom:2.5px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+.doc-eyebrow{display:flex;justify-content:flex-end;font-size:12px;color:var(--ink-soft);font-family:'Noto Sans KR',sans-serif}
+.doc-title{
+  font-family:'Black Han Sans',sans-serif;font-size:30px;letter-spacing:5px;
+  text-align:center;margin:10px 0 4px;color:#12325E;
+}
+@media(max-width:900px){.doc-title{font-size:16px;letter-spacing:1px;margin:6px 0 3px}.doc-title-sub{font-size:9.5px;letter-spacing:1px}}
+.doc-title-sub{text-align:center;font-size:12px;letter-spacing:3px;color:var(--ink-soft);font-family:'Noto Sans KR',sans-serif}
+.doc-lead{margin:0 0 16px;text-align:justify}
+.doc-row{display:flex;gap:10px;align-items:flex-start}
+.doc-row .body{flex:1;min-width:0}
+.doc-row .gutter{width:110px;flex:none;position:relative;min-height:1px;transition:min-height .3s}
+.doc-row .gutter.has-stamp{min-height:98px}
+@media(max-width:900px){.doc-row .gutter{width:46px}.doc-row .gutter.has-stamp{min-height:52px}}
+.doc h3{font-size:15px;font-weight:700;margin:11px 0 2px;font-family:'Gowun Batang',serif}
+.doc .sub{margin-left:16px;display:block}
+.doc .note{font-size:12.5px;color:var(--ink-soft);margin-left:16px;display:block}
+.blank{border-bottom:1px solid var(--ink);display:inline-block;min-width:70px;text-align:center}
+.dateline{white-space:nowrap}
+.dateline .blank{min-width:0;padding:0 7px}
+@media(max-width:900px){.dateline{font-size:10px;letter-spacing:-.3px}.dateline .blank{padding:0 2px}}
+.doc-foot{margin-top:26px;border-top:1px dashed var(--line);padding-top:16px}
+.sign-date{text-align:center;letter-spacing:6px;margin-bottom:14px}
+.sign-block{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.sign-block{grid-template-columns:1fr}}
+.sign-block .who{font-weight:700}
+.sig-slot{position:relative;display:inline-block;color:#96A0AC}
+.handwrite{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-58%) rotate(-7deg);
+  font-family:'Nanum Pen Script',cursive;font-size:30px;line-height:1;color:#1B3A6B;
+  white-space:nowrap;pointer-events:none;
+}
+
+/* ───────── 핫스팟 ───────── */
+/* 위반 항목과 정상 항목 모두 겉모습이 같습니다 — 학생이 직접 찾아야 합니다 */
+.hot,.insp{
+  position:relative;cursor:var(--magnifier);
+  padding:1px 3px;border-radius:3px;
+  transition:background .15s, box-shadow .15s;
+}
+.hot:hover,.hot:focus-visible,.insp:hover,.insp:focus-visible{
+  background:rgba(255,228,92,.55);box-shadow:0 0 0 3px rgba(255,228,92,.3);
+}
+.hot.block{display:block}
+.insp.checked,.insp.checked:hover{background:none;box-shadow:none;cursor:default;color:#8A94A0}
+.clear-tag{
+  font-family:'Noto Sans KR',sans-serif;font-size:10.5px;letter-spacing:.5px;color:#7E8894;
+  border:1px solid #C9BFAE;border-radius:3px;padding:1px 6px;margin-left:7px;white-space:nowrap;
+}
+.hot.solved{background:none!important;box-shadow:none;cursor:default;color:#8A94A0}
+
+/* 도장 */
+.stamp{
+  position:absolute;top:-6px;left:0;width:96px;height:96px;
+  display:grid;place-items:center;text-align:center;
+  color:var(--stamp);border:4px double var(--stamp);border-radius:50%;
+  font-family:'Black Han Sans',sans-serif;font-size:16px;line-height:1.1;letter-spacing:1px;
+  background:rgba(200,40,30,.06);
+  transform:rotate(-14deg) scale(1);
+  opacity:.92;
+  animation:thunk .45s cubic-bezier(.2,1.4,.4,1);
+  pointer-events:none;
+}
+.stamp small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:9px;letter-spacing:1.5px;font-weight:700;margin-top:3px}
+@media(max-width:900px){.stamp{width:46px;height:46px;font-size:8.5px;border-width:2px}.stamp small{font-size:5.5px;letter-spacing:0;margin-top:1px}}
+@keyframes thunk{0%{transform:rotate(-32deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:.92}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}}
+
+/* ───────── 모달 ───────── */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(12,18,25,.78);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.overlay.open{display:flex}
+.modal{
+  width:min(660px,100%);max-height:88vh;overflow:auto;
+  background:var(--paper);color:var(--ink);border-radius:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+  animation:pop .28s ease;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.modal{animation:none}}
+.m-head{background:#22303F;color:#fff;padding:16px 20px;border-radius:14px 14px 0 0;display:flex;gap:12px;align-items:center}
+.m-head .no{font-size:11px;letter-spacing:2px;color:var(--kraft);display:block}
+.m-head h2{margin:2px 0 0;font-size:19px;font-family:'Black Han Sans',sans-serif;letter-spacing:.5px}
+.m-body{padding:20px}
+.m-q{font-size:16px;font-weight:700;margin:0 0 4px}
+.m-clue{font-size:13px;color:var(--ink-soft);margin:0 0 15px;line-height:1.6;background:#F1EADA;padding:9px 12px;border-radius:8px;border-left:4px solid var(--kraft-dk)}
+.target{
+  font-family:'Gowun Batang',serif;font-size:14.5px;line-height:1.6;color:var(--ink);overflow-x:auto;
+  background:#fff;border:2px dashed var(--kraft-dk);border-radius:10px;padding:11px 13px;margin-bottom:13px;
+}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
+.vbtn{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  border:2px solid var(--line);background:#fff;border-radius:12px;padding:15px 8px;
+  font-size:22px;transition:.18s;color:var(--ink);
+}
+.vbtn span{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;font-weight:900}
+.vbtn:hover:not(:disabled){transform:translateY(-3px)}
+.vbtn.ok:hover:not(:disabled){border-color:var(--ok)}
+.vbtn.bad:hover:not(:disabled){border-color:var(--stamp)}
+.vbtn:disabled{opacity:.45;cursor:default}
+.vbtn.right{border-color:var(--ok);background:#E7F6EF;color:#14563E;opacity:1}
+.vbtn.wrong{border-color:var(--stamp);background:#FCEDEC;color:#8E2019;animation:shake .35s}
+.opt{
+  display:block;width:100%;text-align:left;margin-bottom:9px;
+  background:#fff;border:2px solid var(--line);border-radius:10px;
+  padding:13px 15px;font-size:14.5px;line-height:1.5;color:var(--ink);
+  transition:.18s;
+}
+.opt:hover:not(:disabled){border-color:#22303F;transform:translateX(3px)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.wrong{border-color:var(--stamp);background:#FCEDEC;color:#8E2019;animation:shake .35s}
+.opt.right{border-color:var(--ok);background:#E7F6EF;color:#14563E;font-weight:700;opacity:1}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){.opt.wrong{animation:none}}
+.hintbox{
+  display:none;margin:4px 0 14px;padding:12px 14px;border-radius:10px;
+  background:#FFF6D9;border:1px dashed #C9A227;font-size:13.5px;line-height:1.65;
+}
+.hintbox.show{display:block}
+.hintbox b{color:#8E6B00}
+.solve{display:none}
+.solve.show{display:block;animation:pop .3s ease}
+.solve-flag{
+  font-family:'Black Han Sans',sans-serif;font-size:22px;color:var(--ok);
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.lawyer{
+  background:#EEF4FA;border:1px solid #C7D8E8;border-radius:12px;padding:16px;
+}
+.lawyer .who{font-size:12.5px;font-weight:700;color:#2A5C8F;margin-bottom:7px}
+.lawyer p{margin:0 0 10px;font-size:14.5px;line-height:1.75}
+.law-cite{
+  background:#22303F;color:#DCE7F2;border-radius:9px;padding:12px 14px;
+  font-size:13px;line-height:1.7;
+}
+.law-cite b{color:var(--marker)}
+.m-foot{padding:0 20px 20px;text-align:right}
+.btn{
+  border:none;border-radius:10px;padding:12px 22px;font-weight:900;font-size:15px;
+  background:#22303F;color:#fff;transition:.18s;
+}
+.btn:hover{background:#334455;transform:translateY(-2px)}
+.btn.gold{background:var(--kraft);color:#2B2110}
+.btn.gold:hover{background:#E7C989}
+.btn.red{background:var(--stamp);color:#fff}
+.btn.red:hover{background:#DE3A2F}
+.btn.ghost{background:transparent;border:2px solid #56677B;color:#C6D2DF}
+.btn.ghost:hover{background:#2C3846}
+
+/* ───────── 브리핑 / 임명장 화면 ───────── */
+.screen{position:fixed;inset:0;z-index:70;background:var(--desk-2);overflow:auto;display:none}
+.screen.open{display:block}
+.screen-in{max-width:820px;margin:0 auto;padding:40px 18px 60px}
+
+.brief{background:var(--kraft);color:#2B2110;border-radius:6px;padding:0 0 26px;box-shadow:var(--shadow);overflow:hidden}
+.brief-tab{background:var(--kraft-dk);color:#FFF7E4;padding:10px 22px;font-size:12px;letter-spacing:3px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brief-tab .maker{letter-spacing:1px;font-size:11.5px;opacity:.9}
+.brief-hero{display:flex;align-items:center;gap:6px;padding-right:10px}
+.brief-hero h1{flex:1;min-width:0}
+.detective{width:clamp(96px,26vw,150px);flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.detective{animation:none}}
+.brief h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(24px,5.4vw,40px);margin:22px 0 6px 22px;line-height:1.25;letter-spacing:1px}
+.brief .lead{margin:0 22px 18px;font-size:14.5px;line-height:1.75;font-weight:500}
+.report{background:var(--paper);margin:0 16px;padding:18px 20px;border-radius:4px;font-family:'Gowun Batang',serif;font-size:14.5px;line-height:1.9;border-left:5px solid var(--stamp)}
+.report .from{font-family:'Noto Sans KR',sans-serif;font-size:12px;color:var(--ink-soft);letter-spacing:1px;margin-bottom:8px}
+.fiction{margin:14px 16px 0;padding:9px 12px;border-radius:8px;background:#F6EEDC;border:1px dashed var(--kraft-dk);font-size:12px;line-height:1.6;color:#6B5636}
+.mission{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 16px 22px}
+@media(max-width:600px){.mission{grid-template-columns:1fr}}
+.mission div{background:#F6EEDC;border:1px dashed var(--kraft-dk);border-radius:9px;padding:11px 13px;font-size:13.5px;font-weight:500;line-height:1.5}
+.brief-cta{text-align:center}
+
+/* 임명장 */
+.cert-wrap{text-align:center}
+.cert{
+  width:640px;max-width:100%;margin:0 auto;background:#FBF8F1;color:#18222E;
+  border:10px solid #12325E;padding:34px 30px 28px;position:relative;text-align:center;
+  font-family:'Gowun Batang',serif;
+}
+.cert::before{content:'';position:absolute;inset:7px;border:2px solid #C8A24A;pointer-events:none}
+.cert-emblem{font-size:30px;margin-bottom:2px}
+.cert-no{font-size:11.5px;letter-spacing:2px;color:#5A6675;font-family:'Noto Sans KR',sans-serif}
+.cert h2{font-family:'Black Han Sans',sans-serif;font-size:46px;letter-spacing:16px;margin:8px 0 2px;color:#12325E}
+@media(max-width:560px){.cert h2{font-size:32px;letter-spacing:8px}}
+.cert .rank{font-size:14px;letter-spacing:3px;color:#8E2019;font-weight:700;margin-bottom:20px}
+.cert-field{margin:0 auto 14px;max-width:420px;text-align:left}
+.cert-label{font-family:'Noto Sans KR',sans-serif;font-size:11.5px;letter-spacing:2px;color:#5A6675;font-weight:700;display:block;margin-bottom:4px}
+.cert-input{
+  width:100%;border:none;border-bottom:2px solid #12325E;background:transparent;
+  font-family:'Gowun Batang',serif;font-size:19px;color:#18222E;padding:5px 4px;text-align:center;
+}
+.cert-input::placeholder{color:#AEB6BF;font-size:15px}
+.cert-area{
+  width:100%;border:2px solid #D6CDB9;border-radius:6px;background:#FFFDF7;resize:none;
+  font-family:'Gowun Batang',serif;font-size:15px;line-height:1.8;color:#18222E;padding:10px 12px;
+}
+.cert-print{display:none;white-space:pre-wrap;word-break:break-word}
+.cert-body{font-size:15.5px;line-height:2;margin:18px auto 20px;max-width:470px}
+.cert-date{letter-spacing:5px;font-size:15px;margin-bottom:6px}
+.cert-org{font-family:'Black Han Sans',sans-serif;font-size:21px;line-height:1.45;letter-spacing:2px;color:#12325E;position:relative;display:inline-block;padding-right:68px}
+.seal{
+  position:absolute;right:-6px;top:50%;transform:translateY(-50%) rotate(-8deg);
+  width:60px;height:60px;border:3px double #C8281E;border-radius:50%;color:#C8281E;
+  display:grid;place-items:center;font-family:'Black Han Sans',sans-serif;font-size:12px;line-height:1.15;
+  background:rgba(200,40,30,.05);
+}
+.cert-actions{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.final-head{text-align:center;margin-bottom:22px}
+.final-head .kicker{font-size:12.5px;letter-spacing:4px;color:var(--marker);font-weight:700}
+.final-head h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(24px,5.5vw,36px);margin:8px 0 6px;color:#fff}
+.final-head p{margin:0;color:#A9BACC;font-size:14px;line-height:1.7}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:90;
+  background:#22303F;color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:700;
+  box-shadow:var(--shadow);display:none;
+}
+.toast.show{display:block}
+.foot{max-width:1180px;margin:0 auto;padding:0 18px 30px;color:#7A8CA0;font-size:11.5px;letter-spacing:.5px;text-align:center}
+@media(max-width:900px){.foot{font-size:10px;padding:0 10px 24px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 1) 사건 브리핑 화면 ═══════════ -->
+<section class="screen open" id="screenBrief">
+  <div class="screen-in">
+    <div class="brief">
+      <div class="brief-tab"><span>사건 파일 No. 2026-0831 · 대외비</span><span class="maker">선생님</span></div>
+      <div class="brief-hero">
+        <h1>🔍 청소년 근로 권익 수사관<br>: 숨은 법 위반 찾기</h1>
+        <svg class="detective" viewBox="0 0 210 220" role="img" aria-label="돋보기를 눈에 댄 꼬마 여우 탐정">
+          <ellipse cx="102" cy="208" rx="54" ry="8" fill="#8A5E2B" opacity=".25"/>
+          <!-- 꼬리 -->
+          <path d="M70 180 Q30 186 26 152" fill="none" stroke="#4A3520" stroke-width="26" stroke-linecap="round"/>
+          <path d="M70 180 Q30 186 26 152" fill="none" stroke="#E08A3C" stroke-width="19" stroke-linecap="round"/>
+          <circle cx="26" cy="152" r="11" fill="#FFF3E2" stroke="#4A3520" stroke-width="3.4"/>
+          <!-- 발 -->
+          <ellipse cx="82" cy="196" rx="15" ry="8" fill="#3A2A22" stroke="#4A3520" stroke-width="3.6"/>
+          <ellipse cx="124" cy="196" rx="15" ry="8" fill="#3A2A22" stroke="#4A3520" stroke-width="3.6"/>
+          <!-- 트렌치코트 -->
+          <g stroke="#4A3520" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M64 128 L142 128 L152 194 Q102 203 54 194 Z" fill="#D89A55"/>
+          <path d="M64 128 L103 152 L142 128" fill="#C0863F"/>
+          <rect x="56" y="160" width="94" height="13" rx="4" fill="#7B4F22"/>
+          </g>
+          <circle cx="90" cy="184" r="3.6" fill="#F3E2C4" stroke="#4A3520" stroke-width="2.4"/>
+          <circle cx="114" cy="184" r="3.6" fill="#F3E2C4" stroke="#4A3520" stroke-width="2.4"/>
+          <!-- 소매(코트 위) -->
+          <path d="M140 134 Q158 138 163 126" fill="none" stroke="#4A3520" stroke-width="18" stroke-linecap="round"/>
+          <path d="M140 134 Q158 138 163 126" fill="none" stroke="#D89A55" stroke-width="12" stroke-linecap="round"/>
+          <!-- 귀 -->
+          <g stroke="#4A3520" stroke-width="3.6" stroke-linejoin="round">
+          <path d="M74 60 L38 18 L92 36 Z" fill="#E08A3C"/>
+          <path d="M130 60 L166 18 L112 36 Z" fill="#E08A3C"/>
+          </g>
+          <!-- 얼굴 -->
+          <ellipse cx="102" cy="92" rx="43" ry="38" fill="#E08A3C" stroke="#4A3520" stroke-width="3.6"/>
+          <ellipse cx="102" cy="106" rx="30" ry="19" fill="#FFF3E2" stroke="#4A3520" stroke-width="3.4"/>
+          <ellipse cx="102" cy="97" rx="7" ry="5.5" fill="#3A2A22"/>
+          <path d="M102 102 L102 108 M92 114 Q102 121 112 114" fill="none" stroke="#4A3520" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="80" cy="86" r="6.5" fill="#2A2118"/>
+          <circle cx="82.4" cy="83.6" r="2.2" fill="#fff"/>
+          <ellipse cx="66" cy="101" rx="7" ry="4.2" fill="#F0907C" opacity=".55"/>
+          <!-- 목도리 -->
+          <path d="M84 126 L102 140 L120 126 L114 120 L90 120 Z" fill="#C8281E" stroke="#4A3520" stroke-width="3.4" stroke-linejoin="round"/>
+          <!-- 사냥모자 -->
+          <g stroke="#4A3520" stroke-width="3.6" stroke-linejoin="round">
+          <ellipse cx="102" cy="58" rx="47" ry="11" fill="#C79A5A"/>
+          <path d="M72 58 Q72 22 102 22 Q132 22 132 58 Z" fill="#D8B778"/>
+          <ellipse cx="62" cy="64" rx="9" ry="12" fill="#C79A5A"/>
+          <ellipse cx="142" cy="64" rx="9" ry="12" fill="#C79A5A"/>
+          </g>
+          <path d="M102 22 L102 58 M87 25 L77 53 M117 25 L127 53" fill="none" stroke="#4A3520" stroke-width="2.4" opacity=".45"/>
+          <!-- 돋보기 속 커다란 눈 -->
+          <circle cx="136" cy="84" r="25" fill="#FFF3E2"/>
+          <circle cx="136" cy="84" r="15" fill="#fff" stroke="#4A3520" stroke-width="2"/>
+          <circle cx="136" cy="84" r="10" fill="#5B8CA8"/>
+          <circle cx="136" cy="84" r="5" fill="#2A2118"/>
+          <circle cx="140" cy="79" r="3.6" fill="#fff"/>
+          <circle cx="136" cy="84" r="25" fill="#CFE6F2" opacity=".28"/>
+          <circle cx="136" cy="84" r="25" fill="none" stroke="#4A3520" stroke-width="6"/>
+          <path d="M124 66 Q132 60 141 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+          <!-- 손잡이와 앞발 -->
+          <path d="M152 102 L164 120" fill="none" stroke="#4A3520" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="164" cy="122" r="11" fill="#E08A3C" stroke="#4A3520" stroke-width="3.6"/>
+          </svg>
+      </div>
+      <p class="lead">당신은 오늘부로 <b>청소년 근로 권익 수사대</b>에 배치된 신입 수사관입니다.<br>제보로 들어온 근로 계약서 한 장에, 법을 어긴 흔적 <b>6곳</b>이 숨어 있습니다.</p>
+
+      <div class="report">
+        <div class="from">📮 제보 접수 — 김가람(만 16세, 고등학교 1학년)</div>
+        “저 드디어 알바 구했어요!! 그것도 <b>인생 첫 알바</b>요 🎉 &lt;별가람 미용실&gt;인데, 사장님도 엄청 친절하시고 같이 일하는 선생님들도 좋으신 것 같아요. 9월 7일부터 출근이에요!<br><br>월·수·금은 학교 끝나고 저녁에, 토·일은 아침부터 일하기로 했어요. 첫 월급 받으면 엄마 아빠 선물부터 사 드리려고요. 어제 계약서도 썼는데, 계약서는 아빠가 대신 써 주셨어요. 미성년자는 원래 그런 거 맞죠?<br><br>근데 친구가 <b>계약서는 꼭 한 번 확인받아 보라</b>고 해서요. 저는 뭘 봐야 하는지 하나도 모르겠어요. 한 번만 봐 주세요!”
+      </div>
+
+      <p class="fiction">※ 이 사건은 수업을 위해 만든 <b>가상의 사례</b>입니다. 등장하는 인물·상호·계좌는 실제와 관계가 없습니다.</p>
+
+      <div class="mission">
+        <div>🖍️ 계약서의 <b>항목을 하나씩 클릭</b>해 직접 조사하세요.</div>
+        <div>📕 화면 옆의 <b>〈근로 기준법〉 조문</b>이 판단 근거입니다.</div>
+        <div>🔴 정답을 맞힌 곳에 <b>‘수사 완료’ 도장</b>이 찍힙니다.</div>
+        <div>🏅 6곳을 모두 찾으면 <b>임명장</b>이 발급됩니다.</div>
+      </div>
+
+      <div class="brief-cta">
+        <button class="btn red" id="btnStart">🕵️ 수사 시작하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 2) 수사(메인) 화면 ═══════════ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="badge-file">🔍 청소년 근로 권익 수사관</span>
+    <span class="case-no">CASE 2026-0831</span>
+    <div class="top-progress">
+      <span class="pcount"><span id="cnt">0</span> / 6</span>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 수사 수첩 -->
+  <aside class="notebook">
+    <h2 class="nb-title">📕 수사 근거 : 〈근로 기준법〉</h2>
+    <p class="nb-sub">청소년의 노동권을 지키는 조문입니다.<br>이 조문에 비추어 계약서를 판단하세요.</p>
+
+    <div class="lawlist">
+      <div class="law-card"><b>제43조</b> ① 임금은 통화(通貨)로 직접 근로자에게 그 전액을 지급하여야 한다.</div>
+      <div class="law-card"><b>제54조</b> ① 사용자는 근로 시간이 4시간인 경우에는 30분 이상, 8시간인 경우에는 1시간 이상의 휴게 시간을 근로 시간 도중에 주어야 한다.</div>
+      <div class="law-card"><b>제64조</b> ① 15세 미만인 사람은 근로자로 사용하지 못한다. 다만, 대통령령으로 정하는 기준에 따라 고용노동부 장관이 발급한 취직 인허증을 지닌 사람은 근로자로 사용할 수 있다.</div>
+      <div class="law-card"><b>제65조</b> ① 사용자는 ⋯ 18세 미만자를 도덕상 또는 보건상 유해·위험한 사업에 사용하지 못한다.</div>
+      <div class="law-card"><b>제66조</b> 사용자는 18세 미만인 사람에 대하여는 그 연령을 증명하는 가족 관계 기록 사항에 관한 증명서와 친권자 또는 후견인의 동의서를 사업장에 갖추어 두어야 한다.</div>
+      <div class="law-card"><b>제67조</b> ① 친권자나 후견인은 미성년자의 근로계약을 대리할 수 없다.</div>
+      <div class="law-card"><b>제68조</b> 미성년자는 독자적으로 임금을 청구할 수 있다.</div>
+      <div class="law-card"><b>제69조</b> 15세 이상 18세 미만인 사람의 근로 시간은 1일에 7시간, 1주에 35시간을 초과하지 못한다. 다만, 당사자 사이의 합의에 따라 1일에 1시간, 1주에 5시간을 한도로 연장할 수 있다.</div>
+      <div class="law-card ref"><b>참고 · 최저임금법 제6조</b> ① 사용자는 최저임금액 이상의 임금을 지급하여야 한다. ③ 최저임금액에 미치지 못하는 금액을 정한 근로 계약은 그 부분에 한하여 무효로 한다.
+        <div class="wageline"><span>2026년 최저임금</span><b>시간당 10,320원</b></div>
+        <div class="wageline"><span>2025년 최저임금</span><b>시간당 10,030원</b></div>
+      </div>
+    </div>
+
+    <div class="nb-log">📌 지금까지 조사한 항목 <b><span id="inspCount">0</span></b>곳</div>
+    <div class="nb-tip">💡 <b>수사 요령</b><br>계약서의 각 항목을 클릭하면 조사할 수 있습니다. 문제가 없는 항목은 <b>‘이상 없음’</b>으로 기록되고, 법을 어긴 항목에서만 수사 문제가 열립니다. 틀려도 괜찮아요 — 힌트를 보고 다시 도전할 수 있습니다.</div>
+  </aside>
+
+  <!-- 증거물: 근로 계약서 -->
+  <section class="evidence">
+    <span class="evidence-tag">증거물 제1호</span>
+    <article class="doc" id="doc">
+
+      <div class="doc-head">
+        <div class="doc-eyebrow"><span>1. 인권 보장과 헌법</span></div>
+        <h1 class="doc-title">연소 근로자 표준 근로 계약서</h1>
+        <div class="doc-title-sub">고용노동부 표준 서식</div>
+      </div>
+
+      <p class="doc-lead" data-ok="계약 당사자와 계약 목적을 밝힌 첫 문장으로, 표준 근로 계약서의 정상적인 형식입니다. 다만 여기 적힌 <b>근로자 이름</b>은 뒤에서 다시 확인할 필요가 있습니다."><b>별가람 미용실</b>(이하 “사업주”라 함)과(와) <b>김가람</b>(이하 “근로자”라 함)은 다음과 같이 근로 계약을 체결한다.</p>
+
+      <div class="doc-row"><div class="body">
+        <h3 class="dateline" data-ok="근로 계약 기간을 시작일과 종료일로 분명히 적었습니다. 기간을 정하는 경우 이렇게 “○년 ○월 ○일부터 ○년 ○월 ○일까지”로 쓰는 것이 맞습니다.">1. 근로 개시일: <span class="blank">2026</span>년 <span class="blank">9</span>월 <span class="blank">7</span>일부터 <span class="blank">2027</span>년 <span class="blank">9</span>월 <span class="blank">7</span>일까지</h3>
+        <span class="note">※ 근로 계약 기간을 정하는 경우에는 ‘  년  월  일부터   년  월  일까지’ 등으로 기재</span>
+        <h3 data-ok="어디에서 일하는지 구체적으로 적혀 있습니다. 근무 장소는 반드시 명시해야 하는 항목이고, 사업주가 마음대로 다른 곳으로 보낼 수 없게 하는 근거가 됩니다.">2. 근무 장소: 별가람 미용실 (경기도 남양주시 000)</h3>
+        <h3 data-ok="무슨 일을 하는지 적혀 있습니다. 계약에 없는 일(예: 위험한 기계 작업)을 시키면 거부할 수 있는 근거가 되므로 구체적일수록 좋습니다.">3. 업무의 내용: 매장 정리 및 고객 응대 보조</h3>
+      </div></div>
+
+      <div class="doc-row"><div class="body">
+        <h3 data-noinsp>4. 소정 근로 시간</h3>
+      </div></div>
+
+      <div class="doc-row"><div class="body">
+        <span class="sub"><span class="hot" data-case="rest" tabindex="0" role="button" aria-label="월·수·금 근로 시간과 휴게 시간 조사하기">- 월·수·금: 18시 00분부터 22시 00분까지 (휴게 시간: <b>없음</b>)</span></span>
+      </div><div class="gutter" id="g-rest"></div></div>
+
+      <div class="doc-row"><div class="body">
+        <span class="sub"><span class="hot" data-case="hours" tabindex="0" role="button" aria-label="토·일 근로 시간 조사하기">- 토·일: 9시 00분부터 18시 00분까지 (휴게 시간: 13시 00분 ~ 14시 00분)</span></span>
+      </div><div class="gutter" id="g-hours"></div></div>
+
+      <div class="doc-row"><div class="body">
+        <h3 data-ok="근무 요일과 주휴일이 정해져 있습니다. 청소년도 주말·저녁 근무가 무조건 금지되는 것은 아니며, 주휴일이 보장되어 있으므로 이 항목 자체는 문제가 없습니다.">5. 근무일/휴일: 매주 <span class="blank">5</span>일(월·수·금·토·일) 근무, 주휴일 매주 <span class="blank">화·목</span>요일</h3>
+        <h3 data-noinsp>6. 임금</h3>
+      </div></div>
+
+      <div class="doc-row"><div class="body">
+        <span class="sub"><span class="hot" data-case="wage" tabindex="0" role="button" aria-label="시급 조사하기">- 월(일, <b>시간</b>)급: <span class="blank">10,030</span>원</span></span>
+      </div><div class="gutter" id="g-wage"></div></div>
+
+      <div class="doc-row"><div class="body">
+        <span class="sub" data-ok="상여금은 법으로 반드시 주어야 하는 돈이 아닙니다. 주지 않기로 정했다면 “없음”에 표시하면 됩니다.">- 상여금: 있음 (　) <span class="blank">　</span>원, 없음 ( ✓ )</span>
+        <span class="sub" data-ok="제수당 역시 의무 지급 항목이 아니라 없음으로 표시할 수 있습니다. 다만 실제로 연장·야간 근로를 했다면 그에 대한 가산 수당은 별도로 받아야 합니다.">- 기타 급여(제수당 등): 있음 (　), 없음 ( ✓ )</span>
+        <span class="sub" data-ok="임금은 매달 일정한 날짜를 정해 지급해야 합니다. 매월 17일처럼 날짜가 특정되어 있으므로 정상입니다.">- 임금 지급일: 매월 <span class="blank">17</span>일(휴일의 경우는 전일 지급)</span>
+        <span class="sub" data-ok="임금은 통화(현금)로 근로자에게 직접, 전액 지급하는 것이 원칙입니다(제43조). 직접 지급에 표시했으므로 이 칸 자체는 문제가 없습니다.">- 지급 방법: 근로자에게 직접 지급( <b>✓</b> ), 근로자 명의 예금 통장에 입금(　)</span>
+      </div></div>
+
+      <div class="doc-row"><div class="body">
+        <span class="sub" style="margin-left:32px">· <span class="hot" data-case="account" tabindex="0" role="button" aria-label="급여 통장 조사하기">별가람은행 031-****-****-*** 김길동</span></span>
+      </div><div class="gutter" id="g-account"></div></div>
+
+      <div class="doc-row"><div class="body">
+        <h3 data-noinsp>7. 연차 유급 휴가</h3>
+        <span class="sub" data-ok="연차 유급 휴가를 근로 기준법이 정한 대로 준다고 적혀 있습니다. 청소년도 조건을 갖추면 연차를 받을 수 있습니다.">- 연차 유급 휴가는 근로 기준법에서 정하는 바에 따라 부여함.</span>
+      </div></div>
+
+      <div class="doc-row"><div class="body">
+        <h3 data-noinsp>8. 가족 관계 증명서 및 동의서</h3>
+        <span class="hot block" data-case="docs" tabindex="0" role="button" aria-label="제출 서류 조사하기">
+          <span class="sub">- 가족 관계 기록 사항에 관한 증명서 제출 여부: <b>미제출</b></span>
+          <span class="sub">- 친권자 또는 후견인의 동의서 구비 여부: <b>구비</b></span>
+        </span>
+      </div><div class="gutter" id="g-docs"></div></div>
+
+      <div class="doc-row"><div class="body">
+        <h3 data-noinsp>9. 사회 보험 적용 여부(해당란에 체크)</h3>
+        <span class="sub" data-ok="4대 보험 가입란에 모두 표시되어 있습니다. 특히 산재 보험은 하루를 일해도 반드시 적용되며, 일하다 다치면 치료비를 보장받습니다.">☑ 고용 보험　☑ 산재 보험　☑ 국민 연금　☑ 건강 보험</span>
+        <h3 data-noinsp>10. 근로 계약서 교부</h3>
+        <span class="sub" data-ok="근로 계약서는 사업주가 근로자에게 <b>반드시 한 부를 주어야</b> 합니다. 달라고 말하지 않아도 주어야 하고, 받은 계약서는 잘 보관해야 합니다.">- 사업주는 근로 계약을 체결함과 동시에 본 계약서를 사본하여 근로자의 교부 요구와 관계없이 근로자에게 교부함.(근로 기준법 제17조, 제67조 이행)</span>
+        <h3 data-noinsp>11. 근로 계약, 취업 규칙 등의 성실한 이행 의무</h3>
+        <span class="sub" data-ok="계약과 취업 규칙을 서로 성실히 지키자는 조항입니다. 표준 계약서에 들어가는 정상적인 문구입니다.">- 사업주와 근로자는 각자가 근로 계약, 취업 규칙, 단체 협약을 지키고 성실하게 이행하여야 함.</span>
+        <h3 data-noinsp>12. 기타</h3>
+        <span class="sub" data-ok="15세 미만은 원칙적으로 일할 수 없고, 취직 인허증이 있어야 한다는 안내입니다. 김가람은 만 16세이므로 이 조항과는 관계가 없습니다.">- 13세 이상 15세 미만인 자에 대해서는 고용 노동부 장관으로부터 취직 인허증을 교부받아야 하며, 이 계약에 정함이 없는 사항은 근로 기준법령에 의함.</span>
+      </div></div>
+
+      <div class="doc-foot">
+        <div class="sign-date">2026년 8월 31일</div>
+        <div class="doc-row"><div class="body">
+          <div class="sign-block">
+            <div data-ok="사업체명, 전화, 주소, 대표자 서명이 모두 채워져 있습니다. 사업주 정보가 비어 있으면 나중에 문제가 생겼을 때 누구에게 책임을 물어야 할지 알 수 없으므로 반드시 확인해야 하는 칸입니다.">
+              <div class="who">(사업주)</div>
+              사업체명: 별가람 미용실<br>
+              전　　화: 031-000-0000<br>
+              주　　소: 경기도 남양주시 000<br>
+              대 표 자: 별가람 <span class="sig-slot">(서명)<span class="handwrite">별가람</span></span>
+            </div>
+            <div>
+              <div class="who">(근로자)</div>
+              주　　소: 경기도 남양주시 000<br>
+              연 락 처: 010-****-****<br>
+              성　　명:
+              <span class="hot" data-case="sign" tabindex="0" role="button" aria-label="근로자 서명란 조사하기">김길동 <span class="sig-slot">(서명)<span class="handwrite">김길동</span></span></span>
+            </div>
+          </div>
+        </div><div class="gutter" id="g-sign"></div></div>
+      </div>
+
+    </article>
+  </section>
+</main>
+
+<p class="foot">통합사회 Ⅰ. 인권 보장과 헌법 · 근로 기준법 학습용 자료 | 통사쌤</p>
+
+<!-- ═══════════ 3) 퀴즈 모달 ═══════════ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="m-head">
+      <span id="mIcon" style="font-size:26px">🔍</span>
+      <div><span class="no" id="mNo">단서 01</span><h2 id="mTitle">조사 중</h2></div>
+    </div>
+    <div class="m-body">
+      <div class="target" id="mTarget"></div>
+      <p class="m-q" id="mQ">이 항목, 〈근로 기준법〉에 어긋나는 곳이 있을까요?</p>
+      <div class="verdict" id="mVerdict">
+        <button class="vbtn ok" id="btnOK">✅<span>이상 없음</span></button>
+        <button class="vbtn bad" id="btnBad">🚨<span>이상 있음</span></button>
+      </div>
+      <p class="m-clue" id="mClue" style="display:none"></p>
+      <div id="mOpts"></div>
+      <div class="hintbox" id="mHint"></div>
+
+      <div class="solve" id="mSolve">
+        <div class="solve-flag" id="mFlag">🎯 정답입니다!</div>
+        <div class="lawyer">
+          <div class="who" id="mWho">👩‍⚖️ 노무사의 해설</div>
+          <div id="mExplain"></div>
+          <div class="law-cite" id="mLaw"></div>
+        </div>
+      </div>
+    </div>
+    <div class="m-foot">
+      <button class="btn ghost" id="btnClose" style="border-color:#C9BFAE;color:#5A6675">닫고 계속 조사</button>
+      <button class="btn" id="btnDone" style="display:none">🔴 ‘수사 완료’ 도장 찍기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 4) 임명장 화면 ═══════════ -->
+<section class="screen" id="screenCert">
+  <div class="screen-in">
+    <div class="final-head">
+      <div class="kicker">사건 종결 · 위반 6건 적발</div>
+      <h1>🏅 수사관님, 사건을 해결했습니다!</h1>
+      <p>이름과 다짐을 적으면 임명장이 완성됩니다. 완성한 임명장은 이미지로 저장해 제출하세요.</p>
+    </div>
+
+    <div class="cert-wrap">
+      <div class="cert" id="cert">
+        <div class="cert-emblem">🔍⚖️</div>
+        <div class="cert-no">제 2026 - 0831 호</div>
+        <h2>임명장</h2>
+        <div class="rank">명예 청소년 근로 권익 수사관</div>
+
+        <div class="cert-field">
+          <span class="cert-label">이름 (학번)</span>
+          <input class="cert-input" id="inName" maxlength="30" placeholder="예) 1학년 0반 0번 김가람">
+          <div class="cert-input cert-print" id="prName"></div>
+        </div>
+
+        <p class="cert-body">위 사람은 근로 계약서에 숨어 있던<br>근로 기준법 위반 사항 <b>6건</b>을 빠짐없이 찾아내어<br>청소년의 노동 인권을 지키는 눈을 갖추었기에<br>이에 명예 청소년 근로 권익 수사관으로 임명함.</p>
+
+        <div class="cert-field">
+          <span class="cert-label">당당한 근로자가 되기 위한 나의 다짐</span>
+          <textarea class="cert-area" id="inVow" rows="3" maxlength="160" placeholder="예) 계약서에 서명하기 전에 근로 시간과 휴게 시간을 꼭 확인하고, 이상하면 그 자리에서 질문하겠다."></textarea>
+          <div class="cert-area cert-print" id="prVow"></div>
+        </div>
+
+        <div class="cert-date" id="certDate"></div>
+        <div class="cert-org">별가람<br>통합사회 수사본부<span class="seal">수사<br>본부</span></div>
+      </div>
+
+      <div class="cert-actions">
+        <button class="btn gold" id="btnSave">🖼️ 임명장 이미지로 저장하기</button>
+        <button class="btn ghost" id="btnBack">📄 계약서 다시 보기</button>
+        <button class="btn ghost" id="btnReset">🔄 처음부터 다시 수사</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════ 사건 데이터 ══════════════ */
+const CASES = {
+  sign: {
+    no:'단서 01', icon:'✍️', title:'서명란, 이름이 이상하다',
+    clue:'계약서 첫 줄의 근로자는 “김가람”. 그런데 맨 아래 서명란에는 다른 사람의 이름이 적혀 있습니다.',
+    check:null, gutter:'g-sign', stamp:'01',
+    options:[
+      {t:'도장이 아니라 손글씨로 서명해서 효력이 없다.', hint:'서명은 손글씨(자필)로 해도 완전히 유효합니다. 도장이 꼭 필요한 건 아니에요. 문제는 <b>서명 방식</b>이 아니라 <b>이름 그 자체</b>입니다.'},
+      {t:'계약서 맨 앞의 근로자 이름(김가람)과 서명란의 이름(김길동)이 서로 다르다.', ok:true},
+      {t:'사업주의 서명이 빠져 있다.', hint:'사업주 칸을 다시 보세요. 대표자 이름과 서명이 모두 들어가 있습니다. 비어 있는 칸이 아니라 <b>서로 어긋나는 칸</b>을 찾아야 합니다.'},
+      {t:'미성년자라서 아버지가 대신 서명한 것이므로 아무 문제가 없다.', hint:'바로 그 점이 문제입니다. 〈근로 기준법〉 제67조는 <b>친권자(부모)나 후견인은 미성년자의 근로 계약을 대리할 수 없다</b>고 못 박고 있어요. 조문판에서 제67조를 찾아보세요.'}
+    ],
+    explain:'<p>계약서 첫 문장의 근로자는 <b>김가람</b>인데, 서명란에는 아버지 이름인 <b>김길동</b>이 적혀 있습니다. 계약서에 이름을 쓰고 서명하는 사람은 <b>일할 본인</b>이어야 합니다. 미성년자라는 이유로 부모가 대신 계약하고 서명하는 것은 법이 금지하고 있습니다. 근로 계약은 <b>일할 사람 본인</b>이 직접 맺고 직접 서명해야 합니다.</p><p>이름이 어긋나면 “이 계약은 누구의 계약인가?”부터 다툼이 생깁니다. 임금을 못 받거나 부당하게 해고당했을 때, 내가 그 계약의 당사자라는 사실조차 증명하기 어려워집니다. 미성년자도 <b>스스로 계약을 맺고, 스스로 임금을 청구할 수 있는</b> 어엿한 근로자입니다. 부모님이나 친구가 대신 써 준 계약서도 마찬가지입니다.</p><p>👉 <b>서명하기 전, 계약서에 적힌 이름이 내 이름이 맞는지부터 확인하세요.</b></p>',
+    law:'<b>근로 기준법 제67조(근로 계약)</b> ① 친권자나 후견인은 미성년자의 근로 계약을 대리할 수 없다.<br><b>제68조(임금의 청구)</b> 미성년자는 독자적으로 임금을 청구할 수 있다.'
+  },
+  wage: {
+    no:'단서 02', icon:'💰', title:'시급이 좀 이상한데?',
+    clue:'왼쪽 〈근로 기준법〉 조문판 맨 아래의 최저임금 자료와, 계약서에 적힌 시급을 비교해 보세요.',
+    check:null, gutter:'g-wage', stamp:'02',
+    options:[
+      {t:'청소년은 아직 학생이므로 어른보다 시급을 적게 받아도 된다.', hint:'최저임금은 <b>나이·학력·경력과 관계없이</b> 모든 근로자에게 똑같이 적용됩니다. 청소년이라고 깎을 수 없어요.'},
+      {t:'계약서의 시급이 2026년 최저임금(10,320원)보다 낮게 적혀 있다.', ok:true},
+      {t:'임금은 시급이 아니라 반드시 월급으로 정해야 한다.', hint:'임금은 시간급·일급·월급 중 무엇으로 정해도 괜찮습니다. 문제는 <b>정하는 방식</b>이 아니라 <b>금액</b>입니다.'},
+      {t:'임금 지급일을 매월 17일로 정한 것이 위법이다.', hint:'매달 일정한 날짜를 정해 지급하면 됩니다. 17일이라는 날짜 자체는 문제가 없어요. 금액을 다시 보세요.'}
+    ],
+    explain:'<p>계약서의 시급은 <b>10,030원</b>. 이것은 <b>2025년</b> 최저임금입니다. 2026년 최저임금은 <b>시간당 10,320원</b>이므로, 이 계약은 최저임금보다 290원 낮습니다.</p><p>최저임금은 나이, 학력, 경력과 상관없이 모든 근로자에게 똑같이 적용됩니다. 최저임금보다 낮게 정한 근로 계약은 <b>그 부분만 무효</b>가 되고, 사업주는 최저임금액에 맞추어 임금을 지급해야 합니다. “네가 동의했잖아”라고 해도 소용없습니다.</p><p>👉 일하기 전에 <b>그해 최저임금</b>을 확인하는 습관을 들이세요. 임금은 현금(통화)으로 <b>근로자 본인에게 전액</b> 지급되어야 합니다.</p>',
+    law:'<b>최저임금법 제6조</b> ① 사용자는 최저임금액 이상의 임금을 지급하여야 한다. ③ 최저임금액에 미치지 못하는 금액을 정한 근로 계약은 그 부분에 한하여 무효로 하며, 무효로 된 부분은 최저임금액과 동일한 임금을 정한 것으로 본다.<br><b>근로 기준법 제43조</b> ① 임금은 통화(通貨)로 직접 근로자에게 그 전액을 지급하여야 한다.<br>※ 2026년 최저임금: 시간당 <b>10,320원</b>(2025년은 10,030원)'
+  },
+  rest: {
+    no:'단서 03', icon:'☕', title:'쉬는 시간이 아예 없다?',
+    clue:'월·수·금은 저녁 6시부터 밤 10시까지 4시간을 내리 일하는데, 휴게 시간 칸에는 “없음”이라고 적혀 있습니다.',
+    check:null, gutter:'g-rest', stamp:'03',
+    options:[
+      {t:'4시간은 짧은 근무이므로 휴게 시간이 없어도 괜찮다.', hint:'법은 “짧으니까 괜찮다”라고 하지 않습니다. <b>4시간</b>을 일하면 반드시 정해진 만큼 쉬게 해야 해요. 그 시간이 얼마인지 조문에서 찾아보세요.'},
+      {t:'4시간을 일하면 30분 이상 쉬게 해야 하는데, 휴게 시간이 아예 없다.', ok:true},
+      {t:'휴게 시간은 퇴근한 뒤에 몰아서 주면 된다.', hint:'휴게 시간은 <b>근로 시간 도중</b>에 주어야 합니다. 퇴근 후에 주는 건 휴식이 아니라 그냥 퇴근이죠.'},
+      {t:'토·일의 휴게 시간 1시간도 법을 어긴 것이다.', hint:'토·일은 8시간 근무에 휴게 1시간이라 법에 맞습니다. 실제 일하는 시간도 7시간이라 연소 근로자 기준에 어긋나지 않아요. 문제는 <b>월·수·금</b>입니다.'}
+    ],
+    explain:'<p>근로 시간이 <b>4시간이면 30분 이상</b>, <b>8시간이면 1시간 이상</b>의 휴게 시간을 근로 시간 <b>도중에</b> 주어야 합니다.</p><p>월·수·금은 18:00 ~ 22:00으로 정확히 4시간 근무인데 휴게 시간이 “없음”이므로 위반입니다. 반면 토·일은 8시간 근무에 1시간 휴게라 적법하고, 실제 근로 시간도 7시간이어서 연소 근로자의 1일 7시간 기준에 맞습니다. <b>모든 줄이 잘못된 것은 아니라는 점</b>도 수사관에게 중요한 발견입니다.</p><p>또 하나. 휴게 시간은 <b>일에서 완전히 벗어나 자유롭게 쓰는 시간</b>이어야 합니다. “쉬다가 손님 오면 받아”는 휴게 시간이 아니라 근로 시간이고, 임금을 받아야 합니다.</p>',
+    law:'<b>근로 기준법 제54조(휴게)</b> ① 사용자는 근로 시간이 4시간인 경우에는 30분 이상, 8시간인 경우에는 1시간 이상의 휴게 시간을 근로 시간 도중에 주어야 한다. ② 휴게 시간은 근로자가 자유롭게 이용할 수 있다.'
+  },
+  hours: {
+    no:'단서 05', icon:'⏰', title:'주말엔 몇 시간을 일하는 걸까',
+    clue:'토·일은 9시부터 18시까지 9시간 동안 매장에 있고, 휴게 1시간을 빼면 실제로 일하는 시간은 8시간입니다.',
+    check:null, gutter:'g-hours', stamp:'05',
+    options:[
+      {t:'하루 8시간까지는 누구나 일할 수 있으므로 문제가 없다.', hint:'1일 8시간은 <b>성인 근로자</b>의 기준입니다. 김가람은 만 16세 연소 근로자예요. 조문판에서 15세 이상 18세 미만에게 적용되는 조문을 찾아보세요.'},
+      {t:'연소 근로자의 근로 시간은 1일 7시간까지인데, 계약서가 8시간으로 정해 두었다.', ok:true},
+      {t:'청소년이 주말에 일하는 것 자체가 법으로 금지되어 있다.', hint:'요일을 제한하는 규정은 없습니다. 주휴일만 보장되면 주말 근무도 가능해요. 따져야 할 것은 <b>하루에 몇 시간</b>인가입니다.'},
+      {t:'휴게 시간 1시간이 너무 길어서 그만큼 임금을 손해 본다.', hint:'8시간 근무에 1시간 휴게는 법이 정한 <b>최소 기준</b>이라 오히려 정상입니다. 문제는 쉬는 시간이 아니라 <b>일하는 시간</b>의 길이예요.'}
+    ],
+    explain:'<p>토·일은 9:00 ~ 18:00으로 9시간, 휴게 1시간을 빼면 실제 근로 시간이 <b>8시간</b>입니다. 그런데 15세 이상 18세 미만 연소 근로자의 근로 시간은 <b>1일 7시간, 1주 35시간</b>이 원칙입니다. 계약서가 처음부터 하루 8시간을 정해 둔 것은 이 원칙을 넘어선 것입니다.</p><p>합의가 있으면 1일 1시간까지 연장할 수 있지만, 그것은 <b>연장 근로</b>이지 매주 정해 놓고 일하는 소정 근로 시간이 아닙니다. 게다가 연장 근로에는 통상임금의 <b>50%를 더한 가산 수당</b>을 주어야 하는데, 이 계약서에는 기타 급여가 “없음”으로 되어 있습니다.</p><p>한편 한 주 전체로는 12시간(월·수·금) + 16시간(토·일) = <b>28시간</b>이라 주 35시간은 넘지 않습니다. <b>주간 기준은 지켰지만 하루 기준을 어긴</b> 경우예요. 둘 다 확인해야 놓치지 않습니다.</p>',
+    law:'<b>근로 기준법 제69조(근로 시간)</b> 15세 이상 18세 미만인 사람의 근로 시간은 1일에 7시간, 1주에 35시간을 초과하지 못한다. 다만, 당사자 사이의 합의에 따라 1일에 1시간, 1주에 5시간을 한도로 연장할 수 있다.<br><b>제56조(연장·야간 및 휴일 근로)</b> ① 사용자는 연장 근로에 대하여 통상임금의 100분의 50 이상을 가산하여 지급하여야 한다.'
+  },
+  account: {
+    no:'단서 06', icon:'🏦', title:'이 통장, 누구 거지?',
+    clue:'지급 방법은 “근로자에게 직접 지급”에 표시해 놓고, 그 아래에는 통장 계좌가 적혀 있습니다. 예금주 이름도 눈여겨보세요.',
+    check:null, gutter:'g-account', stamp:'06',
+    options:[
+      {t:'계좌번호를 별표(*)로 가려 놓아서 알아볼 수 없는 것이 문제다.', hint:'계좌번호를 가려 둔 것은 개인 정보 보호를 위한 표기일 뿐입니다. 문제는 번호가 아니라 그 뒤의 <b>이름</b>이에요.'},
+      {t:'임금을 받을 통장이 근로자 본인이 아니라 아버지 명의로 되어 있다.', ok:true},
+      {t:'은행 이름이 적혀 있으면 개인 정보 유출이므로 계약서에 쓰면 안 된다.', hint:'급여 통장 정보를 계약서에 적는 것 자체는 흔한 일이고 위법이 아닙니다. 누구 이름으로 된 통장인지가 핵심입니다.'},
+      {t:'직접 지급에 표시했으면서 통장을 적은 것은 단순한 실수라 문제가 되지 않는다.', hint:'앞뒤가 맞지 않는 것도 문제지만, 더 중요한 것이 남아 있습니다. 이 통장의 <b>예금주가 누구</b>인지 확인해 보세요.'}
+    ],
+    explain:'<p>임금은 <b>근로자 본인에게 직접, 전액</b> 지급해야 합니다. 부모님이라 해도 다른 사람의 통장으로 임금을 보내는 것은 이 원칙에 어긋납니다.</p><p>또 미성년자는 <b>스스로 임금을 청구할 수 있는</b> 근로자입니다. 부모가 대신 받아 주는 존재가 아니에요. 내 통장으로 받아야 얼마를 언제 받았는지 내가 확인할 수 있고, 임금을 덜 받았을 때 증거로 쓸 수 있습니다.</p><p>여기에 더해 이 계약서는 “직접 지급”에 표시해 놓고 통장 계좌를 적어 두어 <b>앞뒤가 맞지 않습니다</b>. 지급 방법이 애매하면 나중에 “줬다/못 받았다” 다툼이 생기기 쉽습니다.</p><p>👉 <b>급여 통장은 반드시 내 이름으로.</b> 아르바이트를 시작하기 전에 본인 명의 통장부터 만드세요.</p>',
+    law:'<b>근로 기준법 제43조(임금 지급)</b> ① 임금은 통화(通貨)로 직접 근로자에게 그 전액을 지급하여야 한다.<br><b>제68조(임금의 청구)</b> 미성년자는 독자적으로 임금을 청구할 수 있다.'
+  },
+  docs: {
+    no:'단서 04', icon:'📄', title:'서류 한 장이 비어 있다',
+    clue:'친권자 동의서는 “구비”, 그런데 가족 관계 기록 사항에 관한 증명서는 “미제출”로 되어 있습니다.',
+    check:null, gutter:'g-docs', stamp:'04',
+    options:[
+      {t:'친권자 동의서가 있으므로 나이 증명 서류는 없어도 된다.', hint:'둘은 서로를 대신하지 못합니다. 동의서는 <b>부모님의 허락</b>을, 증명서는 <b>일할 수 있는 나이</b>를 확인하는 서류예요. 확인하는 내용이 다릅니다.'},
+      {t:'연소 근로자는 나이를 증명하는 서류와 친권자 동의서를 <b>둘 다</b> 갖추어야 하는데 하나가 빠졌다.', ok:true},
+      {t:'서류는 학교에 제출하는 것이므로 미용실에는 없어도 된다.', hint:'이 서류들은 학교가 아니라 <b>일하는 사업장</b>에 갖추어 두어야 합니다. 근로 감독을 나왔을 때 바로 확인할 수 있어야 하거든요.'},
+      {t:'주민등록등본을 냈다면 두 서류 모두 필요 없다.', hint:'법이 요구하는 서류는 <b>연령을 증명하는 가족 관계 기록 사항에 관한 증명서</b>와 <b>친권자·후견인의 동의서</b>입니다. 다른 서류로 갈음할 수 없어요.'}
+    ],
+    explain:'<p>18세 미만 청소년을 고용하는 사업주는 <b>두 가지 서류</b>를 사업장에 반드시 갖추어 두어야 합니다.</p><p>① <b>나이를 증명하는 서류</b>(가족 관계 기록 사항에 관한 증명서) — 일할 수 있는 나이인지 확인합니다.<br>② <b>친권자 또는 후견인의 동의서</b> — 보호자가 알고 동의했는지 확인합니다.</p><p>이 계약서는 동의서만 있고 나이 증명 서류가 없으므로 위반입니다. 두 서류는 서로를 대신할 수 없고, <b>둘 다</b> 있어야 합니다.</p>',
+    law:'<b>근로 기준법 제66조(연소자 증명서)</b> 사용자는 18세 미만인 사람에 대하여는 그 연령을 증명하는 가족 관계 기록 사항에 관한 증명서와 친권자 또는 후견인의 동의서를 사업장에 갖추어 두어야 한다.'
+  }
+};
+
+/* ══════════════ 상태 ══════════════ */
+const solved = new Set();
+let current = null;
+
+const $ = id => document.getElementById(id);
+const overlay = $('overlay');
+
+/* ══════════════ 브리핑 → 수사 ══════════════ */
+$('btnStart').onclick = () => {
+  $('screenBrief').classList.remove('open');
+  window.scrollTo({top:0});
+};
+
+/* ══════════════ 조사 대상 만들기 (위반 6곳 + 정상 항목) ══════════════ */
+let inspected = 0;
+let currentEl = null;   // 지금 조사 중인 계약서 항목
+
+document.querySelectorAll('#doc .doc-lead, #doc h3, #doc .sub, #doc .sign-block > div').forEach(el=>{
+  if(el.hasAttribute('data-noinsp')) return;   // 단순 항목 머리글은 제외
+  if(el.querySelector('.hot')) return;         // 위반이 숨은 줄은 핫스팟이 담당
+  if(el.closest('.hot')) return;
+  el.classList.add('insp');
+});
+
+document.querySelectorAll('#doc .insp, #doc .hot').forEach(el=>{
+  el.tabIndex = 0;
+  el.setAttribute('role','button');
+  if(!el.hasAttribute('aria-label')) el.setAttribute('aria-label','이 항목 조사하기');
+  el.addEventListener('click', ()=>openInvestigation(el));
+  el.addEventListener('keydown', e=>{
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openInvestigation(el); }
+  });
+});
+
+function countInspection(){
+  inspected++;
+  const c = $('inspCount');
+  if(c) c.textContent = inspected;
+}
+
+/* ══════════════ 1단계: 이상 없음 / 이상 있음 판정 ══════════════ */
+function openInvestigation(el){
+  if(el.classList.contains('solved') || el.classList.contains('checked')) return;
+
+  currentEl = el;
+  current = el.dataset.case || null;
+
+  $('mIcon').textContent = '🔍';
+  $('mNo').textContent = '수사관 판단';
+  $('mTitle').textContent = '이 항목, 문제가 있을까?';
+  $('mTarget').innerHTML = el.innerHTML;
+  $('mTarget').className = 'target' + (el.classList.contains('dateline') ? ' dateline' : '');
+  $('mQ').textContent = '계약서의 이 부분, 〈근로 기준법〉에 어긋나는 곳이 있을까요?';
+
+  $('mVerdict').style.display = '';
+  ['btnOK','btnBad'].forEach(id=>{
+    const b = $(id);
+    b.disabled = false;
+    b.className = 'vbtn ' + (id==='btnOK' ? 'ok' : 'bad');
+  });
+
+  $('mClue').style.display = 'none';
+  $('mOpts').innerHTML = '';
+  $('mHint').className = 'hintbox';
+  $('mSolve').className = 'solve';
+  $('btnDone').style.display = 'none';
+  $('btnClose').style.display = '';
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function hint(html){
+  const h = $('mHint');
+  h.innerHTML = '<b>🤔 아쉬워요, 다시 한 번!</b><br>' + html;
+  h.className = 'hintbox show';
+}
+
+$('btnOK').onclick = ()=>{
+  if(current){   // 사실은 위반이 숨어 있는 항목
+    $('btnOK').classList.add('wrong');
+    $('btnOK').disabled = true;
+    hint('왼쪽 〈근로 기준법〉 조문과 하나씩 맞춰 보세요. 이 항목에는 법에 어긋나는 부분이 있습니다.');
+  }else{
+    $('btnOK').classList.add('right');
+    $('btnBad').disabled = true;
+    $('btnOK').disabled = true;
+    $('mFlag').textContent = '✅ 정확합니다 — 이상 없음!';
+    $('mWho').textContent = '👩‍⚖️ 노무사의 확인';
+    $('mExplain').innerHTML = '<p>' + (currentEl.dataset.ok || '이 항목은 근로 기준법에 어긋나지 않습니다.') + '</p>';
+    $('mLaw').style.display = 'none';
+    $('mSolve').className = 'solve show';
+    $('btnDone').textContent = '📗 ‘이상 없음’ 기록하기';
+    $('btnDone').style.display = '';
+    $('btnClose').style.display = 'none';
+  }
+};
+
+$('btnBad').onclick = ()=>{
+  if(!current){   // 사실은 정상인 항목
+    $('btnBad').classList.add('wrong');
+    $('btnBad').disabled = true;
+    hint('이 항목은 조문에 어긋나지 않습니다. 의심스러운 부분이 있다면 왼쪽 조문과 다시 맞춰 보세요.');
+    return;
+  }
+  const c = CASES[current];
+  $('btnBad').classList.add('right');
+  $('btnOK').disabled = true;
+  $('btnBad').disabled = true;
+  $('mHint').className = 'hintbox';
+
+  $('mIcon').textContent = c.icon;
+  $('mNo').textContent = c.no;
+  $('mTitle').textContent = c.title;
+  $('mQ').textContent = '좋은 눈썰미! 그렇다면 무엇이 문제일까요?';
+  $('mClue').innerHTML = '🔎 ' + c.clue;
+  $('mClue').style.display = '';
+
+  const box = $('mOpts');
+  box.innerHTML = '';
+  c.options.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<b style="color:#7A8CA0;margin-right:6px">'+String.fromCharCode(9312+i)+'</b>' + o.t;
+    b.onclick = ()=>pick(b,o,c);
+    box.appendChild(b);
+  });
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+};
+
+/* ══════════════ 2단계: 이유 고르기 ══════════════ */
+function pick(btn, opt, c){
+  if(opt.ok){
+    document.querySelectorAll('#mOpts .opt').forEach(b=>{b.disabled=true; b.classList.remove('wrong')});
+    btn.classList.add('right'); btn.disabled=true;
+    $('mHint').className='hintbox';
+    $('mFlag').textContent = '🎯 정답입니다!';
+    $('mWho').textContent = '👩‍⚖️ 노무사의 해설';
+    $('mExplain').innerHTML = c.explain;
+    $('mLaw').innerHTML = '📕 ' + c.law;
+    $('mLaw').style.display = '';
+    $('mSolve').className='solve show';
+    $('btnDone').textContent = '🔴 ‘수사 완료’ 도장 찍기';
+    $('btnDone').style.display='';
+    $('btnClose').style.display='none';
+    $('mSolve').scrollIntoView({behavior:'smooth', block:'nearest'});
+  }else{
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    hint(opt.hint);
+  }
+}
+
+/* ══════════════ 기록하기 / 도장 찍기 ══════════════ */
+$('btnDone').onclick = ()=>{
+  if(current){
+    const c = CASES[current];
+    document.querySelectorAll('.hot[data-case="'+current+'"]').forEach(h=>h.classList.add('solved'));
+    const stamp = document.createElement('div');
+    stamp.className='stamp';
+    stamp.innerHTML = '수사완료<small>CLUE '+c.stamp+'</small>';
+    $(c.gutter).appendChild(stamp);
+    $(c.gutter).classList.add('has-stamp');
+
+    solved.add(current);
+    countInspection();
+    updateProgress();
+    closeModal();
+
+    if(solved.size === 6){ setTimeout(finish, 900); }
+    else { toast('✅ 단서 '+c.stamp+' 확보! 남은 위반 '+(6-solved.size)+'건'); }
+  }else{
+    const el = currentEl;
+    el.classList.add('checked');
+    el.removeAttribute('tabindex');
+    const tag = document.createElement('span');
+    tag.className = 'clear-tag';
+    tag.textContent = '✓ 이상 없음';
+    el.appendChild(tag);
+    countInspection();
+    closeModal();
+    toast('📗 이상 없음으로 기록했습니다.');
+  }
+};
+
+$('btnClose').onclick = closeModal;
+overlay.addEventListener('click', e=>{ if(e.target===overlay && $('btnDone').style.display==='none') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && overlay.classList.contains('open') && $('btnDone').style.display==='none') closeModal(); });
+
+function closeModal(){
+  overlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function updateProgress(){
+  $('cnt').textContent = solved.size;
+  $('bar').style.width = (solved.size/6*100)+'%';
+}
+
+let toastTimer;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.className='toast show';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.className='toast',2600);
+}
+
+/* ══════════════ 사건 종결 → 폭죽 + 임명장 ══════════════ */
+function finish(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('screenCert').classList.add('open');
+  window.scrollTo({top:0});
+  setDate();
+
+  if(typeof confetti !== 'function') return;
+  const colors = ['#FFE45C','#C8281E','#D8B778','#FFFFFF','#5FBF98'];
+  confetti({particleCount:180, spread:100, origin:{y:.6}, colors});
+  if(reduce) return;
+
+  const end = Date.now() + 2500;
+  (function frame(){
+    confetti({particleCount:5, angle:60, spread:60, origin:{x:0,y:.7}, colors});
+    confetti({particleCount:5, angle:120, spread:60, origin:{x:1,y:.7}, colors});
+    if(Date.now() < end) requestAnimationFrame(frame);
+  })();
+  setTimeout(()=>confetti({particleCount:140, spread:130, startVelocity:45, origin:{y:.45}, colors}), 700);
+}
+
+function setDate(){
+  const d = new Date();
+  $('certDate').textContent = d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+}
+
+/* ══════════════ 임명장 이미지 저장 ══════════════ */
+$('btnSave').onclick = async ()=>{
+  const name = $('inName').value.trim();
+  const vow  = $('inVow').value.trim();
+  if(!name){ $('inName').focus(); toast('✍️ 이름(학번)을 먼저 적어 주세요.'); return; }
+  if(!vow){ $('inVow').focus(); toast('✍️ 나의 다짐을 적어야 임명장이 완성됩니다.'); return; }
+  if(typeof html2canvas !== 'function'){ toast('⚠️ 이미지 저장 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.'); return; }
+
+  $('prName').textContent = name;
+  $('prVow').textContent  = vow;
+  const btn = $('btnSave');
+  const label = btn.textContent;
+  btn.textContent = '🖨️ 임명장 만드는 중...';
+  btn.disabled = true;
+
+  try{
+    const canvas = await html2canvas($('cert'), {
+      scale: 2,
+      backgroundColor: '#FBF8F1',
+      useCORS: true,
+      onclone: (doc)=>{
+        const c = doc.getElementById('cert');
+        c.querySelectorAll('#inName, #inVow').forEach(el=>el.style.display='none');
+        c.querySelectorAll('.cert-print').forEach(el=>el.style.display='block');
+        const pv = c.querySelector('#prVow');
+        if(pv){ pv.style.minHeight='72px'; }
+      }
+    });
+    const link = document.createElement('a');
+    link.download = '임명장_' + name.replace(/\s+/g,'') + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    toast('🖼️ 임명장이 저장되었습니다!');
+  }catch(err){
+    console.error(err);
+    toast('⚠️ 저장에 실패했습니다. 다시 시도해 주세요.');
+  }finally{
+    btn.textContent = label;
+    btn.disabled = false;
+  }
+};
+
+$('btnBack').onclick = ()=>{ $('screenCert').classList.remove('open'); };
+$('btnReset').onclick = ()=>location.reload();
+
+updateProgress();
+setDate();
+</script>
+</body>
+</html>
